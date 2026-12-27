@@ -1,0 +1,65 @@
+{
+  "business": "Example Coffee & Beans (fictional)",
+  "currency": "EUR",
+  "start": "2027-03",
+  "months": 36,
+  "opening_cash": 0,
+  "minimum_cash": 5000,
+  "notes": "Invented numbers that show the format. Do not reuse them as benchmarks.",
+  "revenue_streams": [
+    {
+      "name": "Cafe orders", "model": "units",
+      "price": {"value": 7.70, "source": "Average basket from 40 receipts counted at two nearby cafes", "basis": "estimate"},
+      "sales_tax_included": {"value": 0.10, "source": "S1", "basis": "sourced"},
+      "start_month": 3,
+      "start_units": {"value": 1400, "basis": "guess"},
+      "mature_units": {"value": 3600, "source": "Footfall count x capture rate, research.md", "basis": "estimate"},
+      "months_to_mature": {"value": 12, "basis": "estimate"},
+      "annual_growth_after": {"value": 0.03, "basis": "estimate"},
+      "capacity_per_month": {"value": 6500, "source": "Seats x turns x opening days", "basis": "estimate"},
+      "variable_cost_pct": {"value": 0.31, "source": "Supplier price lists plus card fees", "basis": "quoted"},
+      "seasonality": [0.8, 0.85, 0.95, 1.0, 1.05, 1.15, 1.2, 1.2, 1.05, 1.0, 0.85, 0.9]
+    },
+    {
+      "name": "Bean subscription", "model": "subscription",
+      "price": {"value": 24, "basis": "estimate", "source": "Mid-point of five competitors, research.md"},
+      "sales_tax_included": {"value": 0.10, "source": "S1", "basis": "sourced"},
+      "start_month": 6,
+      "start_units": 5, "mature_units": 20, "months_to_mature": 12,
+      "monthly_churn": {"value": 0.07, "basis": "guess"},
+      "cac": {"value": 25, "basis": "guess"},
+      "variable_cost_per_unit": {"value": 11.5, "source": "Roaster and courier quotes", "basis": "quoted"},
+      "basis": "estimate"
+    }
+  ],
+  "staff": [
+    {"name": "Founder / manager", "annual_salary": 24000, "on_cost_pct": 0.32, "start_month": 3, "annual_increase": 0.03, "basis": "estimate"},
+    {"name": "Baristas (full-time equivalents)", "annual_salary": 19000, "headcount": 3, "on_cost_pct": 0.32, "start_month": 3, "annual_increase": 0.03, "basis": "estimate"}
+  ],
+  "fixed_costs": [
+    {"name": "Rent", "monthly": 1900, "annual_increase": 0.03, "source": "Letting agent, unit 4", "basis": "quoted"},
+    {"name": "Utilities and internet", "monthly": 520, "start_month": 2, "annual_increase": 0.03, "basis": "estimate"},
+    {"name": "Insurance", "monthly": 110, "source": "Broker quote", "basis": "quoted"},
+    {"name": "Accountant", "monthly": 180, "source": "Quote", "basis": "quoted"},
+    {"name": "Marketing", "monthly": 350, "start_month": 2, "basis": "estimate"},
+    {"name": "Software, repairs, sundries", "monthly": 300, "start_month": 2, "basis": "estimate"}
+  ],
+  "startup_costs": [
+    {"name": "Fit-out", "amount": 32000, "month": 1, "life_years": 8, "source": "Builder quote", "basis": "quoted"},
+    {"name": "Equipment", "amount": 21000, "month": 2, "life_years": 5, "source": "Supplier quote", "basis": "quoted"},
+    {"name": "Licences, legal and opening stock", "amount": 5500, "month": 2, "basis": "estimate"},
+    {"name": "Contingency (10%)", "amount": 6000, "month": 2, "basis": "estimate"}
+  ],
+  "funding": [
+    {"name": "Founder's savings", "type": "equity", "amount": 45000, "month": 1, "basis": "quoted", "source": "Bank balance"},
+    {"name": "Bank loan", "type": "loan", "amount": 60000, "month": 1, "annual_rate": 0.075, "term_months": 72, "grace_months": 6, "basis": "estimate"}
+  ],
+  "owner_drawings": [],
+  "working_capital": {"receivable_days": 2, "payable_days": 20, "inventory_days": 12, "basis": "estimate"},
+  "tax": {"profit_tax_rate": 0.23, "payment_month": 6, "basis": "estimate"},
+  "dscr_target": 1.25,
+  "scenarios": {
+    "Downside": {"volume": 0.8, "variable_costs": 1.05, "fixed_costs": 1.05, "startup_costs": 1.15, "delay_months": 2},
+    "Upside": {"volume": 1.15}
+  }
+}

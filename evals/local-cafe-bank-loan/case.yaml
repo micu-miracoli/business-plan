@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: local-cafe-bank-loan
+expected_outcome: |
+  A sourced plan for a bank with a working model, honest assumptions and a clear verdict.
