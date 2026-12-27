@@ -92,6 +92,11 @@ class Engine(unittest.TestCase):
         R = model.analyse(model.normalise(tiny(funding=[{"name": "E", "type": "equity", "amount": 9000, "month": 3}])))
         self.assertEqual(model.lowest(R["L"])[1], 3)
 
+    def test_ranking_sees_price_when_the_low_point_is_before_sales(self):
+        d = tiny(funding=[{"name": "E", "type": "equity", "amount": 500, "month": 1}, {"name": "F", "type": "equity", "amount": 9000, "month": 5}])
+        d["revenue_streams"][0]["start_month"] = 5
+        self.assertEqual(model.analyse(model.normalise(d))["rank"][0][1]["key"], "price")
+
     def test_volume_floor(self):
         R = model.analyse(model.normalise(tiny()))
         self.assertGreaterEqual(min(model.run(model.normalise(tiny()), {"volume": R["volume_floor"]})["cash"]), 0)

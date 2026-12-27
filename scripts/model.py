@@ -387,14 +387,14 @@ def analyse(a):
             mid = (lo + hi) / 2
             lo, hi = (lo, mid) if min(run(a, {"volume": mid})["cash"]) >= 0 else (mid, hi)
         R["volume_floor"] = hi
-    # Rank inputs by how much a 20% error hurts the cash low point.
+    # Rank inputs by how much a 20% error hurts final cash. The low point alone misses inputs that act after a funding round.
     rank = []
     skip = {"term_months", "serviceable_customers", "sales_tax_included"}
     base_low = lowest(L)[0]
     for e in a["ledger"]:
         if e["key"] in skip or not e["value"]:
             continue
-        worst = 0
+        worst, low = 0, 0
         for f in (.8, 1.2):
             b = copy.deepcopy(a)
             t = b
@@ -403,8 +403,9 @@ def analyse(a):
             t[e["path"][-1]] = int(round(e["value"] * f)) if e["key"] in INTS else e["value"] * f
             if e["key"] in ("receivable_days", "payable_days"):
                 t[e["path"][-1]] = min(180, t[e["path"][-1]])
-            worst = min(worst, lowest(run(b))[0] - base_low)
-        rank.append((worst, e))
+            S = run(b)
+            worst, low = min(worst, S["cash"][-1] - L["cash"][-1]), min(low, lowest(S)[0] - base_low)
+        rank.append((worst, {**e, "low": low}))
     R["rank"] = sorted(rank, key=lambda x: x[0])
     R["dscr"] = dscr(a, L)
     e = [x - d for x, d in zip(L["ebitda"], L["drawings"])]   # an owner living off drawings needs them covered
@@ -588,8 +589,8 @@ def summary(a, R):
                                            "annual_growth_after", "price_increase_annual", "cost_increase_annual")
         return f"{v:.1%}" if frac else f"{v:,.2f}".rstrip("0").rstrip(".")
     T["table.assumptions"] = table(["Assumption", "Value", "Basis", "Source"], [[e["label"], show(e), e["basis"], re.sub(r"(?<!\[)\b(S\d+)\b", r"[\1]", e["source"])] for e in a["ledger"]])
-    T["table.validate"] = table(["Assumption", "Value", "Basis", "Effect on lowest cash if 20% wrong"],
-                                [[e["label"], show(e), e["basis"], c(w)] for w, e in R["rank"][:8] if w < -.5])
+    T["table.validate"] = table(["Assumption", "Value", "Basis", "Change in final cash if 20% wrong", "Change in lowest cash if 20% wrong"],
+                                [[e["label"], show(e), e["basis"], c(w), c(e["low"])] for w, e in R["rank"][:8] if w < -.5])
     T["chart.cash"] = chart(a, [(n, S["cash"]) for n, _, S in R["scenarios"]], "Closing cash by month")
     T["chart.revenue"] = chart(a, [("Revenue", L["revenue"]), ("Total operating costs", [r - e for r, e in zip(L["revenue"], L["ebitda"])])],
                                "Monthly revenue and operating costs")
